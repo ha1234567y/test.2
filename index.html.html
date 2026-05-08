@@ -1,195 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8">
-   <meta name ="viewport" content="width= device-width, initial-scale=1.0 ">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Garage</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #121212; color: #fff; line-height: 1.6; }
+        
+        .nav {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #000; padding: 15px 5%; border-bottom: 3px solid #ffcc00;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .nav h2 { color: #ffcc00; letter-spacing: 1px; }
+        .menu a { color: #fff; text-decoration: none; margin: 0 10px; transition: 0.3s; }
+        .menu a:hover { color: #ffcc00; }
+        .btn-login { background: #ffcc00; color: #000; border: none; padding: 8px 20px; font-weight: bold; cursor: pointer; border-radius: 4px; }
 
-  <link rel="icon" href="https://images.vexels.com/media/users/3/128399/isolated/preview/4c21120637e7ad87ca7d800c3d24eb21-parking-round-service-icon.png" type="image/png">
+        .hero {
+            position: relative; height: 350px; background: url('https://cdn.pixabay.com/photo/2016/03/22/00/45/multi-storey-car-park-1271917_1280.jpg') center/cover;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .hero::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+        .hero-text { position: relative; color: #ffcc00; font-size: 28px; font-weight: bold; }
 
-   <title>Parking Garage</title>"
-   <link rel="stylesheet" href="./style.css">
+        .section {
+            max-width: 800px; margin: 30px auto; background: #1e1e1e; padding: 25px;
+            border-radius: 10px; border-left: 5px solid #ffcc00;
+        }
+        .section h2 { color: #ffcc00; margin-bottom: 15px; font-size: 22px; }
+
+        input, select {
+            width: 100%; padding: 10px; margin: 8px 0; background: #2d2d2d;
+            border: 1px solid #444; color: #fff; border-radius: 5px;
+        }
+        .action-btn {
+            width: 100%; padding: 12px; background: #ffcc00; border: none;
+            color: #000; font-weight: bold; cursor: pointer; border-radius: 5px;
+        }
+
+        .grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; }
+        .card {
+            background: #252525; padding: 20px; border-radius: 8px;
+            text-align: center; width: 240px; border: 1px solid #333;
+        }
+        .card img { width: 60px; height: 60px; margin-bottom: 10px; filter: grayscale(1) invert(1); }
+        .card h4 { color: #ffcc00; margin-bottom: 5px; }
+
+        .footer { background: #000; padding: 30px; text-align: center; border-top: 2px solid #ffcc00; margin-top: 40px; }
+        .status { color: #ffcc00; font-weight: bold; margin-top: 10px; display: block; }
+    </style>
 </head>
 <body>
-   <div class="nav">
-     <div class="logo"><h2>Parking Garage</h2></div>
-     <div class=" menu">
-        <a href="">Home</a>
-        <a href="">About us</a>
-        <a href="">Contact</a>
-        <a href="">Parking</a>
-        <a href="">Prices</a>
-     </div>
-     <div class="buttons">
-        <button>LOGIN</button>
-     </div>
-   </div>
-   <div class="section">
-    <h2>🔐 Login / Sign Up</h2>
-    <input type="text" id="name" placeholder="Full Name" />
-    <input type="text" id="phone" placeholder="Phone Number (e.g. +964...)" />
-    <input type="password" id="password" placeholder="Password" />
-    <button onclick="login()">Login / Register</button>
-    <p id="loginStatus" class="status"></p>
-  </div>
 
-  <div class="section" id="bookingSection" style="display:none;">
-    <h2> Book a Parking Spot</h2>
-
-    <select id="parkingType">
-      <option value="car">Standard Car</option>
-      <option value="disabled">Accessible Parking</option>
-      <option value="bike">Motorcycle</option>
-    </select>
-
-    <input type="number" id="hours" placeholder="Enter hours (e.g. 2)" />
-    
-    <select id="paymentType">
-      <option value="cash">Cash</option>
-      <option value="electronic">Electronic</option>
-    </select>
-
-    <button onclick="bookSpot()">Confirm Booking</button>
-    <p id="bookingStatus" class="status"></p>
-  </div>
-
-
-  <div class="section" id="reservationsSection" style="display:none;">
-    <h2>My Reservations</h2>
-    <button onclick="getReservations()">Load Reservations</button>
-    <ul id="reservationsList"></ul>
-  </div>
-</div>
-<script src="script.js"></script>
-
-<div class="car">
-     <div class="image-container">
-        <img src="https://cdn.pixabay.com/photo/2016/03/22/00/45/multi-storey-car-park-1271917_1280.jpg" alt="">
-        <div class="reserve-text">Welcome to the Smart Parking Management System
-            BOOK YOUR PARKING SPACE</div>
+    <div class="nav">
+        <h2>PARKING</h2>
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Booking</a>
+            <a href="#">Prices</a>
+        </div>
+        <button class="btn-login">LOGIN</button>
     </div>
 
-   <br>
-    <footer class="pricing-footer">
-  <div class="pricing-content">
-    <h3>Parking Prices</h3>
-    <p>
-      Each parking category has its own hourly rate. The total cost is calculated by multiplying the hourly rate by the number of hours. The system will automatically calculate the total for you.
-    </p>
-
-    <div class="price-list">
-
-      <div class="price-item">
-        <img src="https://www.shutterstock.com/image-vector/car-front-line-icon-simple-600nw-2481597609.jpg" alt="Standard Car">
-        <h4>Standard Cars</h4>
-        <p>$2.00 / hour</p>
-      </div>
-
-      <div class="price-item">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCUTnhUtnWSuSEMIeXMwBdbhJfVXPnVwB1Iw&s" alt="Accessible">
-        <h4>Accessible Parking</h4>
-        <p>$1.50 / hour</p>
-      </div>
-       <div class="price-item">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTY8CkMO5HyhR1arP_VVOHp0Sx8wuo2zYxULQ&s" alt="Motorcycle">
-        <h4>Motorcycles</h4>
-        <p>$1.00 / hour</p>
-
+    <div class="hero">
+        <div class="hero-text">RESERVE YOUR SPOT</div>
     </div>
-  </div>
-   <section class="calculator-section">
-  <h2>Welcome to Garage Parking</h2>
-  <p>Calculate your parking cost easily based on the category and hours.</p>
 
-  <form id="parkingForm">
-    <label for="hours">Enter number of hours:</label>
-    <input type="number" id="hours" name="hours" min="1" required>
-
-    <label for="category">Select category:</label>
-    <select id="category" name="category" required>
-      <option value="">-- Select Category --</option>
-      <option value="standard">Standard Cars ($2/hr)</option>
-      <option value="accessible">Accessible Parking ($1.5/hr)</option>
-      <option value="motorcycle">Motorcycles ($1/hr)</option>
-    </select>
-
-    <button type="submit">Calculate</button>
-  </form>
-
-  <div id="result"></div>
-</section>
-
-<script>
-  document.getElementById('parkingForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-
-    const hours = parseFloat(document.getElementById('hours').value);
-    const category = document.getElementById('category').value;
-    let rate = 0;
-
-    if (category === 'standard') {
-      rate = 2.0;
-    } else if (category === 'accessible') {
-      rate = 1.5;
-    } else if (category === 'motorcycle') {
-      rate = 1.0;
-    }
-
-    if (rate && hours > 0) {
-      const total = rate * hours;
-      document.getElementById('result').innerHTML =
-        `<p>Total Cost: <strong>$${total.toFixed(2)}</strong></p>`;
-    } else {
-      document.getElementById('result').innerHTML =
-        `<p>Please enter valid data.</p>`;
-    }
-  });
-</script>
-</footer>
-    <br>
-
-    <footer class="parking-categories-footer">
-  <h2>Parking Categories</h2>
-  <div class="parking-categories">
-    <div class="category">
- <img src="https://img.freepik.com/free-vector/cars-side-front-back-icons-set_1284-6529.jpg?semt=ais_hybrid&w=740&q=80" alt="Standard Cars">
-      <h4>Standard Cars</h4>
-      <p>40 parking spaces available</p>
+    <div class="section">
+        <h2>🔐 User Login</h2>
+        <input type="text" id="name" placeholder="Name">
+        <input type="password" id="password" placeholder="Password">
+        <button class="action-btn" onclick="login()">Login</button>
+        <span id="loginStatus" class="status"></span>
     </div>
-    <div class="category">
- <img src="https://static.thenounproject.com/png/accessible-parking-icon-640492-512.png" alt="Accessible Parking">
-      <h4>Accessible</h4>
-      <p>40 spaces near the entrance</p>
-    </div>
-    <div class="category">
- <img src="https://png.pngtree.com/png-clipart/20200224/original/pngtree-motorcycle-transportation-icons-vector-png-image_5224053.jpg" alt="Motorcycles">
-      <h4>Motorcycles</h4>
-      <p>20 designated spaces</p>
-    </div>
-  </div>
-</footer> 
 
+    <div class="section">
+        <h2>💰 Price Calculator</h2>
+        <form id="calcForm">
+            <input type="number" id="calc_hours" placeholder="Hours" min="1">
+            <select id="category">
+                <option value="standard">Standard ($2/hr)</option>
+                <option value="accessible">Accessible ($1.5/hr)</option>
+                <option value="motorcycle">Motorcycle ($1/hr)</option>
+            </select>
+            <button type="submit" class="action-btn">Calculate</button>
+        </form>
+        <div id="result" class="status" style="text-align: center; font-size: 1.2rem;"></div>
+    </div>
 
+    <div class="grid">
+        <div class="card">
+            <img src="https://www.shutterstock.com/image-vector/car-front-line-icon-simple-600nw-2481597609.jpg" alt="Car">
+            <h4>Standard</h4>
+            <p>40 Spaces Available</p>
+        </div>
+        <div class="card">
+            <img src="https://static.thenounproject.com/png/accessible-parking-icon-640492-512.png" alt="Accessible">
+            <h4>Accessible</h4>
+            <p>Near Entrance</p>
+        </div>
+        <div class="card">
+            <img src="https://png.pngtree.com/png-clipart/20200224/original/pngtree-motorcycle-transportation-icons-vector-png-image_5224053.jpg" alt="Bike">
+            <h4>Motorcycle</h4>
+            <p>Secure Area</p>
+        </div>
+    </div>
 
     <footer class="footer">
-  <div class="footer-content">
-    <h3>About Us</h3>
-    <p>
-      We are a parking management
-       system organized into three categories:
-      standard cars, people with disabilities, 
-      and motorcycles. The total
-      capacity is 100 vehicles.
-Our system includes 40 parking spaces for standard cars
-and 40 for people with disabilities,
-whose designated spots are located near the entrance
-for easier access.As for motorcycles,
-we have 20 spaces available for this category.
-    </p>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2025 Garage Parking. All rights reserved.</p>
-  </div>
-</footer>
-</div>
+        <p>&copy; 2026 Garage Parking. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('calcForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const hours = parseFloat(document.getElementById('calc_hours').value);
+            const cat = document.getElementById('category').value;
+            let rates = { standard: 2.0, accessible: 1.5, motorcycle: 1.0 };
+            
+            if (hours > 0) {
+                const total = (rates[cat] * hours).toFixed(2);
+                document.getElementById('result').innerText = `Total: $${total}`;
+            }
+        });
+
+        function login() {
+            const name = document.getElementById('name').value;
+            document.getElementById('loginStatus').innerText = name ? `Welcome, ${name}!` : "Enter name";
+        }
+    </script>
 </body>
 </html>
