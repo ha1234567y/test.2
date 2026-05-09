@@ -1,10 +1,10 @@
 
-        <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parking System</title>
+    <title>Smart Garage | Professional System</title>
     <style>
         :root {
             --bg-body: #121212;
@@ -13,6 +13,7 @@
             --text: #ffffff;
             --accent: #ffcc00;
             --border: #333;
+            --success: #4caf50;
         }
 
         .light-mode {
@@ -20,118 +21,208 @@
             --bg-nav: #ffffff;
             --bg-card: #ffffff;
             --text: #222222;
-            --accent: #e1b400;
+            --accent: #d4a017;
             --border: #ddd;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; transition: 0.3s; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: 0.3s; }
         body { background: var(--bg-body); color: var(--text); line-height: 1.6; }
 
+        /* Navigation */
         .nav {
             display: flex; justify-content: space-between; align-items: center;
             background: var(--bg-nav); padding: 15px 5%; border-bottom: 3px solid var(--accent);
             position: sticky; top: 0; z-index: 1000;
         }
-        .nav h2 { color: var(--accent); }
-        
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { 
+            color: var(--text); text-decoration: none; font-weight: bold; cursor: pointer;
+            padding: 5px 10px; border-radius: 5px;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); background: rgba(255,204,0,0.1); }
+
         .theme-btn {
             background: var(--accent); color: #000; border: none; padding: 8px 15px;
             cursor: pointer; border-radius: 5px; font-weight: bold;
         }
 
+        /* Sections Visibility */
+        section { display: none; padding: 40px 0; }
+        section.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
         .hero {
             height: 200px; 
             background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
                         url('https://cdn.pixabay.com/photo/2016/03/22/00/45/multi-storey-car-park-1271917_1280.jpg') center/cover;
-            display: flex; align-items: center; justify-content: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
         }
-        .hero h1 { color: var(--accent); font-size: 2rem; }
+        .hero h1 { color: var(--accent); font-size: 2.5rem; }
 
-        .container { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .container { max-width: 800px; margin: auto; padding: 0 20px; }
 
         .box {
             background: var(--bg-card); padding: 25px; margin-bottom: 20px;
             border-radius: 8px; border-left: 5px solid var(--accent);
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
-        .box h2 { margin-bottom: 15px; font-size: 1.2rem; color: var(--accent); }
+        .box h2 { margin-bottom: 15px; color: var(--accent); }
 
         input, select {
-            width: 100%; padding: 10px; margin: 10px 0; background: var(--bg-body);
+            width: 100%; padding: 12px; margin: 10px 0; background: var(--bg-body);
             border: 1px solid var(--border); color: var(--text); border-radius: 4px;
         }
 
         .btn {
             width: 100%; padding: 12px; background: var(--accent); border: none;
-            color: #000; font-weight: bold; cursor: pointer; border-radius: 4px;
+            color: #000; font-weight: bold; cursor: pointer; border-radius: 4px; text-transform: uppercase;
         }
+        .btn:hover { filter: brightness(1.1); }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
-        .card { background: var(--bg-card); padding: 20px; text-align: center; border-radius: 8px; border: 1px solid var(--border); }
-        .card h3 { color: var(--accent); margin-bottom: 10px; }
+        /* Tables for Pricing */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--accent); }
 
-        .footer { text-align: center; padding: 30px; background: var(--bg-nav); margin-top: 40px; border-top: 2px solid var(--accent); }
-        .status { text-align: center; margin-top: 10px; color: var(--accent); font-weight: bold; }
+        .status { text-align: center; margin-top: 10px; color: var(--success); font-weight: bold; }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-nav); color: #ccc; padding: 40px 5%;
+            margin-top: 50px; border-top: 3px solid var(--accent); text-align: center;
+        }
+        .footer-content { max-width: 600px; margin: auto; }
+        .footer-content p { font-size: 1.1rem; margin-bottom: 15px; font-style: italic; }
+        .footer-copy { font-size: 0.8rem; color: #777; }
+
     </style>
 </head>
 <body>
 
-    <div class="nav">
-        <h2>PARKING</h2>
+    <nav class="nav">
+        <div class="nav-links">
+            <a onclick="showSection('home')" id="link-home" class="active">Home</a>
+            <a onclick="showSection('price')" id="link-price">Price</a>
+            <a onclick="showSection('parking')" id="link-parking">Parking Now</a>
+        </div>
         <button class="theme-btn" onclick="toggleMode()" id="modeBtn">🌙 Dark Mode</button>
-    </div>
+    </nav>
 
     <div class="hero">
         <h1>SMART GARAGE</h1>
     </div>
 
     <div class="container">
-        <div class="box">
-            <h2>Login</h2>
-            <input type="text" id="user" placeholder="Username">
-            <button class="btn" onclick="handleLogin()">Login</button>
-            <div id="loginMsg" class="status"></div>
-        </div>
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="active">
+            <div class="box">
+                <h2>Welcome to Smart Parking</h2>
+                <p>Welcome to our high-tech facility. Please log in to manage your bookings and view your history.</p>
+                <input type="text" id="username" placeholder="Enter Driver Name">
+                <button class="btn" onclick="handleLogin()">Login to Dashboard</button>
+                <div id="loginMsg" class="status"></div>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <div class="box" style="flex: 1; text-align: center;"><h3>40</h3><p>Car Spots</p></div>
+                <div class="box" style="flex: 1; text-align: center;"><h3>10</h3><p>Accessible</p></div>
+            </div>
+        </section>
 
-        <div class="box">
-            <h2>Calculator</h2>
-            <input type="number" id="hours" placeholder="Hours" min="1">
-            <select id="type">
-                <option value="2">Standard ($2/hr)</option>
-                <option value="1.5">Accessible ($1.5/hr)</option>
-                <option value="1">Motorcycle ($1/hr)</option>
-            </select>
-            <button class="btn" onclick="calculate()">Calculate</button>
-            <div id="res" class="status"></div>
-        </div>
+        <!-- PRICE SECTION -->
+        <section id="price">
+            <div class="box">
+                <h2>Our Rates</h2>
+                <table>
+                    <tr><th>Vehicle Type</th><th>Rate per Hour</th></tr>
+                    <tr><td>Standard Car</td><td>$2.00</td></tr>
+                    <tr><td>Motorcycle</td><td>$1.00</td></tr>
+                    <tr><td>Accessible Spot</td><td>$1.50</td></tr>
+                    <tr><td>Electric Vehicle (EV)</td><td>$1.80</td></tr>
+                </table>
+            </div>
+            <div class="box">
+                <h2>Estimate Your Cost</h2>
+                <input type="number" id="calc-hours" placeholder="Estimated Hours">
+                <select id="calc-type">
+                    <option value="2">Standard Car</option>
+                    <option value="1">Motorcycle</option>
+                    <option value="1.5">Accessible</option>
+                </select>
+                <button class="btn" onclick="quickCalculate()">Calculate Price</button>
+                <div id="calc-res" class="status"></div>
+            </div>
+        </section>
 
-        <div class="grid">
-            <div class="card"><h3>🚗 Car</h3><p>40 Spots</p></div>
-            <div class="card"><h3>♿ Access</h3><p>40 Spots</p></div>
-            <div class="card"><h3>🏍️ Bike</h3><p>20 Spots</p></div>
-        </div>
+        <!-- PARKING NOW (BOOKING) SECTION -->
+        <section id="parking">
+            <div class="box">
+                <h2>Book Your Spot Now</h2>
+                <p>Reserve your place before you arrive to ensure availability.</p>
+                <input type="text" id="plate" placeholder="License Plate Number">
+                <select id="park-type">
+                    <option value="car">Car</option>
+                    <option value="bike">Motorcycle</option>
+                    <option value="special">Special Needs (Disabled)</option>
+                </select>
+                <input type="datetime-local" id="arrival">
+                <button class="btn" onclick="handleBooking()" style="background: var(--success); color: white;">Confirm Booking</button>
+                <div id="bookMsg" class="status"></div>
+            </div>
+        </section>
+
     </div>
 
     <footer class="footer">
-        <p>&copy; 2026 Parking System</p>
+        <div class="footer-content">
+            <p>"We are a professional parking garage for cars and motorcycles. We provide dedicated spots for people with special needs. Park your vehicle with peace of mind—you are safe with us. You can book your spot now!"</p>
+            <div class="footer-copy">&copy; 2026 Smart Garage Systems | All Rights Reserved.</div>
+        </div>
     </footer>
 
     <script>
+        // Navigation Logic
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('link-' + sectionId).classList.add('active');
+        }
+
+        // Theme Toggle
         function toggleMode() {
             document.body.classList.toggle('light-mode');
             const isLight = document.body.classList.contains('light-mode');
             document.getElementById('modeBtn').innerText = isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
         }
 
-        function calculate() {
-            const h = document.getElementById('hours').value;
-            const r = document.getElementById('type').value;
-            if(h > 0) document.getElementById('res').innerText = `Total: $${(h * r).toFixed(2)}`;
+        // Login Logic
+        function handleLogin() {
+            const u = document.getElementById('username').value;
+            document.getElementById('loginMsg').innerText = u ? `Welcome back, ${u}!` : "Please enter a name";
         }
 
-        function handleLogin() {
-            const u = document.getElementById('user').value;
-            document.getElementById('loginMsg').innerText = u ? `Welcome, ${u}` : "Enter name";
+        // Calculator Logic
+        function quickCalculate() {
+            const h = document.getElementById('calc-hours').value;
+            const r = document.getElementById('calc-type').value;
+            if(h > 0) document.getElementById('calc-res').innerText = `Estimated Cost: $${(h * r).toFixed(2)}`;
+        }
+
+        // Booking Logic
+        function handleBooking() {
+            const plate = document.getElementById('plate').value;
+            if(plate) {
+                document.getElementById('bookMsg').innerText = `Success! Spot reserved for Plate: ${plate}`;
+                document.getElementById('plate').value = "";
+            } else {
+                document.getElementById('bookMsg').innerText = "Please enter your license plate.";
+                document.getElementById('bookMsg').style.color = "red";
+            }
         }
     </script>
 </body>
